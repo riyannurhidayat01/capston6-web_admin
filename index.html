@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sehat App - Aplikasi pemantau kesehatan modern. Lacak aktivitas, pantau detak jantung, dapatkan rekomendasi makanan sehat, dan insights harian.">
+  <meta name="author" content="Sehat App Team">
+  <title>Sehat App - Pantau & Kelola Kesehatan Anda dengan Mudah</title>
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Background Glows -->
+  <div class="glow-bg glow-bg-1"></div>
+  <div class="glow-bg glow-bg-2"></div>
+
+  <!-- Header / Navigation Bar -->
+  <nav class="navbar" id="navbar-main">
+    <div class="logo">
+      <i class="fas fa-heartbeat"></i>
+      <span>Sehat Kita</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#home" class="active">Beranda</a></li>
+      <li><a href="#features">Fitur</a></li>
+      <li><a href="#tips">Tips Kesehatan</a></li>
+      <li><a href="#download">Unduh</a></li>
+    </ul>
+    <div style="display: flex; gap: 12px; align-items: center;">
+      <a href="admin.html" class="btn-secondary" style="padding: 8px 18px; font-size: 13.5px;"><i class="fas fa-user-shield" style="margin-right: 6px;"></i>Admin Portal</a>
+      <a href="#download" class="nav-btn">Unduh Sekarang</a>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <div class="hero-tag">Aplikasi Kesehatan #1</div>
+      <h1 class="hero-title">Investasi Terbaik Adalah <span>Kesehatan Anda</span></h1>
+      <p class="hero-desc">Sehat App membantu Anda melacak aktivitas harian, memantau detak jantung, mengatur pola makan, dan mendapatkan insight kesehatan berbasis data medis terpercaya langsung dalam genggaman Anda.</p>
+      <div class="hero-actions">
+        <a href="#download" class="nav-btn" style="padding: 14px 32px; font-size: 16px;"><i class="fab fa-google-play" style="margin-right: 8px;"></i>Unduh App</a>
+        <a href="#features" class="btn-secondary" style="padding: 14px 32px; font-size: 16px;">Pelajari Fitur</a>
+      </div>
+    </div>
+    <div class="hero-image-container">
+      <div class="hero-image-glow"></div>
+      <img src="images/health_app_mockup.png" alt="Sehat App Mobile Mockup" class="hero-mockup" id="hero-mockup-img">
+    </div>
+  </section>
+
+  <!-- Features Section -->
+  <section class="features" id="features">
+    <div class="section-header">
+      <span class="section-subtitle">Fitur Unggulan</span>
+      <h2 class="section-title">Semua Kebutuhan Kesehatan Anda Terpenuhi</h2>
+      <p class="section-desc">Nikmati kemudahan dalam mengontrol kesehatan tubuh sehari-hari dengan integrasi fitur cerdas dari kami.</p>
+    </div>
+    
+    <div class="features-grid">
+      <!-- Feature 1 -->
+      <div class="feature-card" id="feat-tracking">
+        <div class="feature-icon">
+          <i class="fas fa-heartbeat"></i>
+        </div>
+        <h3>Lacak Kesehatan</h3>
+        <p>Pantau detak jantung Anda secara real-time, pantau tingkat dehidrasi tubuh, serta catat data vital kesehatan harian dengan cepat dan akurat.</p>
+      </div>
+      
+      <!-- Feature 2 -->
+      <div class="feature-card" id="feat-makanan">
+        <div class="feature-icon">
+          <i class="fas fa-utensils"></i>
+        </div>
+        <h3>Rekomendasi Makanan</h3>
+        <p>Dapatkan anjuran makanan bergizi seimbang yang dirancang khusus sesuai dengan kondisi medis dan target kesehatan pribadi Anda.</p>
+      </div>
+      
+      <!-- Feature 3 -->
+      <div class="feature-card" id="feat-insight">
+        <div class="feature-icon">
+          <i class="fas fa-chart-line"></i>
+        </div>
+        <h3>Insights Cerdas</h3>
+        <p>Analisis tren kesehatan Anda dalam visualisasi grafik bulanan yang mudah dipahami demi pengambilan keputusan kesehatan yang lebih matang.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Health Tips Section -->
+  <section class="tips-section" id="tips">
+    <div class="section-header">
+      <span class="section-subtitle">Tips Kesehatan</span>
+      <h2 class="section-title">Panduan Harian Untuk Hidup Sehat</h2>
+      <p class="section-desc">Kumpulan tips kesehatan dinamis yang divalidasi oleh pakar medis dan diperbarui langsung dari sistem admin kami.</p>
+    </div>
+    
+    <!-- Dynamic tips container populated by app.js -->
+    <div class="tips-grid" id="tips-container">
+      <!-- Loading or Dynamic Cards Will Appear Here -->
+    </div>
+  </section>
+
+  <!-- Download Section -->
+  <section class="download-section" id="download">
+    <div class="download-card">
+      <div class="download-text">
+        <h2>Mulai Hidup Sehat Hari Ini!</h2>
+        <p>Unduh aplikasi Sehat App di perangkat Android Anda. Lacak aktivitas Anda dan hubungkan dengan admin serta layanan dokter terpercaya.</p>
+        <div class="download-buttons">
+          <button class="download-btn" onclick="window.open('#', '_blank')">
+            <i class="fab fa-google-play"></i>
+            <div class="download-btn-text">
+              <span>Temukan di</span>
+              <span>Google Play</span>
+            </div>
+          </button>
+          <button class="download-btn" onclick="window.open('#', '_blank')">
+            <i class="fab fa-apple"></i>
+            <div class="download-btn-text">
+              <span>Unduh dari</span>
+              <span>App Store</span>
+            </div>
+          </button>
+        </div>
+      </div>
+      <div style="flex: 0.8; display: flex; justify-content: center; align-items: center; position: relative;">
+        <i class="fas fa-mobile-alt" style="font-size: 180px; color: rgba(255,255,255,0.03); position: absolute; z-index: 1;"></i>
+        <i class="fas fa-shield-alt" style="font-size: 80px; color: var(--color-primary); opacity: 0.8; z-index: 2; animation: pulseGlow 2s infinite alternate;"></i>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-info">
+        <div class="logo">
+          <i class="fas fa-heartbeat"></i>
+          <span>Sehat Kita</span>
+        </div>
+        <p>Sehat App adalah platform inovatif yang menghubungkan data kesehatan personal Anda dengan pemantauan dinamis dan insights medis termodern.</p>
+      </div>
+      <div class="footer-links-group">
+        <div class="footer-links">
+          <h4>Navigasi</h4>
+          <ul>
+            <li><a href="#home">Beranda</a></li>
+            <li><a href="#features">Fitur</a></li>
+            <li><a href="#tips">Tips Kesehatan</a></li>
+          </ul>
+        </div>
+        <div class="footer-links">
+          <h4>Admin Portal</h4>
+          <ul>
+            <li><a href="admin.html"><i class="fas fa-lock" style="margin-right: 6px; font-size: 12px;"></i>Login Admin</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Sehat App. Hak Cipta Dilindungi Undang-Undang.</p>
+      <div style="display: flex; gap: 20px;">
+        <a href="#" style="color: var(--text-muted);"><i class="fab fa-instagram"></i></a>
+        <a href="#" style="color: var(--text-muted);"><i class="fab fa-twitter"></i></a>
+        <a href="#" style="color: var(--text-muted);"><i class="fab fa-facebook"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Custom JavaScript -->
+  <script src="js/app.js"></script>
+</body>
+</html>

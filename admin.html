@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portal Admin Sehat App - Kelola data tips kesehatan, pantau pengguna terdaftar, dan konfigurasi sistem.">
+  <title>Portal Admin - Sehat App</title>
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin-body">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- ==========================================
+       SECTION 1: ADMIN LOGIN SCREEN
+       ========================================== -->
+  <section id="login-section" class="login-container">
+    <div class="login-header">
+      <div class="logo">
+        <i class="fas fa-heartbeat"></i>
+        <span>Sehat Kita</span>
+      </div>
+      <h2>Login Administrator</h2>
+      <p>Masukkan kredensial Anda untuk masuk ke sistem kontrol.</p>
+    </div>
+    
+    <form id="login-form">
+      <div class="form-group">
+        <label for="username">Username Admin</label>
+        <div class="input-icon-wrapper">
+          <i class="fas fa-user"></i>
+          <input type="text" id="username" class="form-control" placeholder="Masukkan username" required autocomplete="username">
+        </div>
+      </div>
+      
+      <div class="form-group">
+        <label for="password">Kata Sandi</label>
+        <div class="input-icon-wrapper">
+          <i class="fas fa-lock"></i>
+          <input type="password" id="password" class="form-control" placeholder="Masukkan password" required autocomplete="current-password">
+        </div>
+      </div>
+      
+      <button type="submit" class="btn-submit">Login</button>
+    </form>
+    
+    <div style="text-align: center; margin-top: 25px;">
+      <a href="index.html" style="color: var(--text-muted); font-size: 13.5px;"><i class="fas fa-arrow-left" style="margin-right: 6px;"></i>Kembali ke Landing Page</a>
+    </div>
+  </section>
+
+
+  <!-- ==========================================
+       SECTION 2: ADMIN DASHBOARD PANEL
+       ========================================== -->
+  <section id="dashboard-section" class="dashboard-wrapper" style="display: none;">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <i class="fas fa-heartbeat"></i>
+          <span>Sehat Admin</span>
+        </div>
+      </div>
+      
+      <ul class="sidebar-menu">
+        <li class="active" data-target="panel-summary">
+          <a href="#"><i class="fas fa-th-large"></i><span>Ringkasan</span></a>
+        </li>
+        <li data-target="panel-tips">
+          <a href="#"><i class="fas fa-lightbulb"></i><span>Kelola Tips</span></a>
+        </li>
+        <li data-target="panel-users">
+          <a href="#"><i class="fas fa-users"></i><span>Daftar Pengguna</span></a>
+        </li>
+        <li data-target="panel-settings">
+          <a href="#"><i class="fas fa-cog"></i><span>Pengaturan</span></a>
+        </li>
+      </ul>
+      
+      <div class="sidebar-footer">
+        <button id="btn-logout" class="btn-logout">
+          <i class="fas fa-sign-out-alt"></i>
+          <span>Keluar</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="main-content">
+      
+      <!-- Top header bar -->
+      <header class="main-header">
+        <div>
+          <h2 style="font-size: 26px;">Sistem Kontrol Sehat App</h2>
+          <p style="color: var(--text-muted); font-size: 14px;">Selamat bekerja di portal manajemen data.</p>
+        </div>
+        
+        <div class="admin-profile">
+          <div class="admin-info">
+            <span class="admin-name">Admin</span>
+            <span>Online</span>
+          </div>
+          <div class="admin-avatar" id="header-avatar">A</div>
+        </div>
+      </header>
+
+      <!-- Panel 1: Summary Stats -->
+      <div id="panel-summary" class="content-panel active">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-details">
+              <h3>Total Tips Kesehatan</h3>
+              <p id="stat-total-tips">0</p>
+            </div>
+            <div class="stat-icon">
+              <i class="fas fa-lightbulb"></i>
+            </div>
+          </div>
+          
+          <div class="stat-card">
+            <div class="stat-details">
+              <h3>Pengguna Terdaftar</h3>
+              <p id="stat-total-users">0</p>
+            </div>
+            <div class="stat-icon">
+              <i class="fas fa-users"></i>
+            </div>
+          </div>
+          
+          <div class="stat-card">
+            <div class="stat-details">
+              <h3>Status Database</h3>
+              <p style="font-size: 22px; color: var(--color-success); font-weight: 600;">Terhubung</p>
+            </div>
+            <div class="stat-icon">
+              <i class="fas fa-database"></i>
+            </div>
+          </div>
+        </div>
+
+        <div style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 35px; margin-top: 30px;">
+          <h3 style="margin-bottom: 15px; font-size: 22px;">Integrasi Layanan</h3>
+          <p style="color: var(--text-muted); line-height: 1.7; margin-bottom: 20px;">
+            Sistem ini terhubung langsung dengan basis data MySQL yang digunakan oleh **Backend Python Flask** dan diakses oleh **Aplikasi Mobile Flutter (Sehat App)**. Setiap perubahan tips kesehatan yang Anda lakukan pada tab "Kelola Tips" akan secara instan terperbarui pada aplikasi Flutter klien dan Landing Page utama.
+          </p>
+          <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+            <a href="index.html" target="_blank" class="btn-secondary" style="font-size: 14px;"><i class="fas fa-external-link-alt" style="margin-right: 8px;"></i>Lihat Landing Page</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 2: CRUD Tips Kesehatan -->
+      <div id="panel-tips" class="content-panel">
+        <div class="panel-header">
+          <div>
+            <h3 style="font-size: 22px;">Kelola Tips Kesehatan</h3>
+            <p style="color: var(--text-muted); font-size: 14px;">Tambah, edit, dan hapus tips harian yang muncul di Landing Page & aplikasi mobile.</p>
+          </div>
+          <button id="btn-add-tip" class="btn-add">
+            <i class="fas fa-plus"></i> Tambah Tip Baru
+          </button>
+        </div>
+
+        <div class="table-container">
+          <table class="custom-table">
+            <thead>
+              <tr>
+                <th style="width: 60px;">No</th>
+                <th style="width: 200px;">Judul Tip</th>
+                <th>Deskripsi Lengkap</th>
+                <th style="width: 150px;">Ikon</th>
+                <th style="width: 120px;">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tips-table-body">
+              <!-- JS will inject rows here -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Panel 3: Registered Users List -->
+      <div id="panel-users" class="content-panel">
+        <div class="panel-header">
+          <div>
+            <h3 style="font-size: 22px;">Daftar Pengguna Terdaftar</h3>
+            <p style="color: var(--text-muted); font-size: 14px;">Daftar email akun pengguna sehat-app yang melakukan registrasi dari aplikasi mobile.</p>
+          </div>
+        </div>
+
+        <div class="table-container" style="max-width: 800px;">
+          <table class="custom-table">
+            <thead>
+              <tr>
+                <th style="width: 80px;">No</th>
+                <th>Email / Username Pengguna</th>
+                <th style="width: 150px;">Status</th>
+              </tr>
+            </thead>
+            <tbody id="users-table-body">
+              <!-- JS will inject rows here -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Panel 4: Pengaturan Profil -->
+      <div id="panel-settings" class="content-panel">
+        <div class="panel-header">
+          <div>
+            <h3 style="font-size: 22px;">Pengaturan Akun</h3>
+            <p style="color: var(--text-muted); font-size: 14px;">Kelola profil pengguna admin dan preferensi akun Anda.</p>
+          </div>
+        </div>
+
+        <div class="settings-grid">
+          <!-- Left Column: Profile Card -->
+          <div class="profile-card">
+            <div class="profile-img-wrapper">
+              <img id="profile-preview" src="images/default_avatar.png" alt="Foto Profil Admin">
+              <div class="profile-img-overlay" onclick="document.getElementById('profile-upload-input').click()">
+                <i class="fas fa-camera"></i>
+                <span>Ubah Foto</span>
+              </div>
+            </div>
+            <input type="file" id="profile-upload-input" accept="image/*" style="display: none;">
+            
+            <h3 id="profile-display-name" style="margin-top: 20px; font-size: 20px; text-align: center;">Administrator</h3>
+            <span class="profile-role">Super Admin</span>
+            
+            <div class="profile-actions" style="margin-top: 20px; display: flex; gap: 10px; justify-content: center; width: 100%;">
+              <button type="button" id="btn-upload-trigger" class="btn-add" style="font-size: 13px; padding: 8px 16px;"><i class="fas fa-upload"></i> Unggah</button>
+              <button type="button" id="btn-delete-avatar" class="btn-delete btn-icon" title="Hapus Foto" style="width: 38px; height: 38px;"><i class="fas fa-trash-alt"></i></button>
+            </div>
+            <p style="font-size: 12px; color: var(--text-muted); text-align: center; margin-top: 15px;">Format: JPG, PNG (Maks. 2MB)</p>
+          </div>
+
+          <!-- Right Column: Settings Form -->
+          <div class="settings-form-container">
+            <h3 style="font-size: 18px; margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+              <i class="fas fa-user-cog" style="color: var(--color-primary);"></i> Informasi Profil
+            </h3>
+            
+            <form id="settings-profile-form">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="settings-fullname">Nama Lengkap</label>
+                  <input type="text" id="settings-fullname" class="form-control" placeholder="Nama Lengkap" required>
+                </div>
+                <div class="form-group">
+                  <label for="settings-email">Username / Email Login</label>
+                  <input type="email" id="settings-email" class="form-control" placeholder="nama@email.com" readonly style="opacity: 0.7; cursor: not-allowed;">
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="settings-phone">Nomor Telepon</label>
+                  <input type="tel" id="settings-phone" class="form-control" placeholder="Contoh: 08123456789">
+                </div>
+                <div class="form-group">
+                  <label for="settings-role-display">Peran (Role)</label>
+                  <input type="text" id="settings-role-display" class="form-control" value="Administrator Utama" readonly style="opacity: 0.7; cursor: not-allowed;">
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-bottom: 24px;">
+                <label for="settings-bio">Bio Singkat</label>
+                <textarea id="settings-bio" class="form-control" style="min-height: 80px; resize: vertical;" placeholder="Tulis deskripsi singkat tentang Anda..."></textarea>
+              </div>
+
+              <button type="submit" class="btn-submit" style="width: auto; padding: 12px 30px; display: inline-flex; align-items: center; gap: 8px;">
+                <i class="fas fa-save"></i> Simpan Perubahan
+              </button>
+            </form>
+
+            <hr style="border: 0; border-top: 1px solid var(--border-color); margin: 30px 0;">
+
+            <h3 style="font-size: 18px; margin-bottom: 20px; display: flex; align-items: center; gap: 10px;">
+              <i class="fas fa-shield-alt" style="color: var(--color-accent);"></i> Keamanan Akun
+            </h3>
+            
+            <form id="settings-password-form" onsubmit="event.preventDefault(); alert('Simulasi: Kata sandi berhasil diperbarui!')">
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="settings-old-pass">Kata Sandi Lama</label>
+                  <input type="password" id="settings-old-pass" class="form-control" placeholder="Masukkan kata sandi saat ini">
+                </div>
+                <div class="form-group">
+                  <label for="settings-new-pass">Kata Sandi Baru</label>
+                  <input type="password" id="settings-new-pass" class="form-control" placeholder="Masukkan kata sandi baru">
+                </div>
+              </div>
+              
+              <button type="submit" class="btn-submit" style="width: auto; padding: 12px 30px; background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-primary) 100%);">
+                <i class="fas fa-key"></i> Perbarui Kata Sandi
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </section>
+
+  <!-- ==========================================
+       SECTION 3: FORM MODAL (ADD/EDIT TIP)
+       ========================================== -->
+  <div id="tip-modal" class="modal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modal-title">Tambah Tip Kesehatan</h3>
+        <button id="modal-close" class="modal-close"><i class="fas fa-times"></i></button>
+      </div>
+      
+      <form id="tip-form">
+        <!-- Hidden field for ID (used during edit) -->
+        <input type="hidden" id="tip-id">
+        
+        <div class="form-group" style="margin-bottom: 18px;">
+          <label for="tip-title">Judul Tip</label>
+          <input type="text" id="tip-title" class="form-control" style="padding-left: 16px;" placeholder="Contoh: Kurangi Gula Berlebih" required>
+        </div>
+        
+        <div class="form-group" style="margin-bottom: 18px;">
+          <label for="tip-desc">Deskripsi Tips</label>
+          <textarea id="tip-desc" class="form-control" style="padding-left: 16px; min-height: 120px; resize: vertical;" placeholder="Tuliskan keterangan detail anjuran kesehatan..." required></textarea>
+        </div>
+        
+        <div class="form-group" style="margin-bottom: 18px;">
+          <label for="tip-icon">Pilih Ikon (FontAwesome)</label>
+          <div class="input-icon-wrapper">
+            <i class="fas fa-icons" style="left: 16px;"></i>
+            <select id="tip-icon" class="form-control" style="padding-left: 46px;">
+              <option value="heartbeat">Detak Jantung (heartbeat)</option>
+              <option value="tint">Air/Hidrasi (tint)</option>
+              <option value="running">Olahraga/Lari (running)</option>
+              <option value="bed">Tidur/Istirahat (bed)</option>
+              <option value="apple-alt">Makanan Sehat (apple-alt)</option>
+              <option value="pills">Obat/Suplemen (pills)</option>
+              <option value="brain">Kesehatan Mental (brain)</option>
+              <option value="eye">Kesehatan Mata (eye)</option>
+            </select>
+          </div>
+        </div>
+        
+        <div class="modal-footer">
+          <button type="button" id="btn-cancel-tip" class="btn-secondary" style="padding: 10px 20px; font-size: 14px; border-radius: 8px;">Batal</button>
+          <button type="submit" class="btn-submit" style="width: auto; padding: 10px 24px; font-size: 14px; border-radius: 8px; margin-top: 0;">Simpan Data</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Custom JavaScript -->
+  <script src="js/admin.js"></script>
+</body>
+</html>
