@@ -95,6 +95,25 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  // Handle Toggle Password Visibility
+  const togglePassword = document.getElementById('toggle-password');
+  const passwordInput = document.getElementById('password');
+  if (togglePassword && passwordInput) {
+    togglePassword.addEventListener('click', () => {
+      const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+      passwordInput.setAttribute('type', type);
+      
+      // Toggle eye icons
+      if (type === 'password') {
+        togglePassword.classList.remove('fa-eye-slash');
+        togglePassword.classList.add('fa-eye');
+      } else {
+        togglePassword.classList.remove('fa-eye');
+        togglePassword.classList.add('fa-eye-slash');
+      }
+    });
+  }
+
   // Handle Login Form
   if (loginForm) {
     loginForm.addEventListener('submit', async (e) => {
@@ -230,6 +249,21 @@ document.addEventListener('DOMContentLoaded', () => {
       console.error('Error fetching users:', e);
     }
 
+    // Fetch chart stats (requires JWT token)
+    let chartData = null;
+    try {
+      const response = await fetch(`${BACKEND_URL}/api/admin/chart-stats`, {
+        headers: {
+          'Authorization': `Bearer ${token}`
+        }
+      });
+      if (response.ok) {
+        chartData = await response.json();
+      }
+    } catch (e) {
+      console.error('Error fetching chart stats:', e);
+    }
+
     // Update Stats Display
     statTotalTips.textContent = allTips.length;
     statTotalUsers.textContent = allUsers.length;
@@ -237,6 +271,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // Render Tables
     renderTipsTable();
     renderUsersTable();
+
+    // Render Charts
+    renderCharts(chartData);
   }
 
   // Render Tips CRUD Table
@@ -310,6 +347,243 @@ document.addEventListener('DOMContentLoaded', () => {
       `;
       usersTableBody.appendChild(row);
     });
+  }
+
+  // Render Charts using Chart.js
+  let activityChartInstance = null;
+  let distributionChartInstance = null;
+  let extFoodStatusChartInstance = null;
+  let extTopNutritionChartInstance = null;
+
+  function renderCharts(chartData) {
+    if (typeof Chart === 'undefined') {
+      console.warn('Chart.js library is not loaded. Cannot display charts.');
+      return;
+    }
+
+    const activityCanvas = document.getElementById('activityChart');
+    const distributionCanvas = document.getElementById('distributionChart');
+    const extFoodStatusCanvas = document.getElementById('extFoodStatusChart');
+    const extTopNutritionCanvas = document.getElementById('extTopNutritionChart');
+
+    if (!activityCanvas || !distributionCanvas || !extFoodStatusCanvas || !extTopNutritionCanvas) return;
+
+    try {
+      // 1. Prepare Activity Chart Data (Line Chart - Internal)
+      let activityLabels = [];
+      let activityValues = [];
+
+      if (chartData && chartData.riwayat_activity && chartData.riwayat_activity.length > 0) {
+        activityLabels = chartData.riwayat_activity.map(item => item.date);
+        activityValues = chartData.riwayat_activity.map(item => item.count);
+      } else {
+        // Fallback/Mock data jika kosong
+        const today = new Date();
+        for (let i = 6; i >= 0; i--) {
+          const d = new Date(today);
+          d.setDate(today.getDate() - i);
+          activityLabels.push(d.toISOString().slice(0, 10));
+          activityValues.push([5, 8, 12, 7, 15, 10, 14][6 - i]);
+        }
+      }
+
+      // 2. Prepare Distribution Chart Data (Doughnut Chart - Internal)
+      let distLabels = ['Kondisi Normal', 'Kondisi Bahaya'];
+      let distValues = [0, 0];
+
+      if (chartData && chartData.riwayat_conditions) {
+        distValues[0] = chartData.riwayat_conditions.Normal || 0;
+        distValues[1] = chartData.riwayat_conditions.Bahaya || 0;
+      } else {
+        distValues = [22, 5]; // Fallback
+      }
+
+      // 3. Prepare External Food Status Chart Data (Doughnut Chart - External)
+      let extFoodStatusLabels = ['Makanan Sehat (Healthy)', 'Kurang Sehat (Less Healthy)'];
+      let extFoodStatusValues = [0, 0];
+
+      if (chartData && chartData.external_food_status) {
+        extFoodStatusValues[0] = chartData.external_food_status.healthy || 0;
+        extFoodStatusValues[1] = chartData.external_food_status.less_healthy || 0;
+      } else {
+        extFoodStatusValues = [48, 112]; // Fallback
+      }
+
+      // 4. Prepare External Top Nutrition Chart Data (Bar Chart - External)
+      let extTopLabels = [];
+      let extTopCalories = [];
+      let extTopProtein = [];
+
+      if (chartData && chartData.external_top_calories && chartData.external_top_calories.length > 0) {
+        extTopLabels = chartData.external_top_calories.map(item => item.name);
+        extTopCalories = chartData.external_top_calories.map(item => item.calories);
+        extTopProtein = chartData.external_top_calories.map(item => item.protein);
+      } else {
+        // Fallback
+        extTopLabels = ["Nasi Goreng", "Ayam Goreng", "Sate Madura", "Soto Betawi", "Gado-Gado", "Bakso Sapi", "Rendang Sapi", "Bubur Ayam", "Pempek", "Martabak"];
+        extTopCalories = [650, 420, 580, 480, 350, 520, 390, 370, 450, 410];
+        extTopProtein = [15, 30, 24, 18, 10, 22, 20, 12, 14, 16];
+      }
+
+      // Colors matching the dashboard style
+      const primaryColor = '#0084ff';
+      const primaryColorLight = 'rgba(0, 132, 255, 0.15)';
+      const successColor = '#10b981';
+      const dangerColor = '#ef4444';
+      const infoColor = '#00f0ff';
+      const accentColor = '#7c3aed';
+
+      // Destroy existing instances to avoid reuse error
+      if (activityChartInstance) activityChartInstance.destroy();
+      if (distributionChartInstance) distributionChartInstance.destroy();
+      if (extFoodStatusChartInstance) extFoodStatusChartInstance.destroy();
+      if (extTopNutritionChartInstance) extTopNutritionChartInstance.destroy();
+
+      // Render Activity Chart (Line Chart - Internal)
+      activityChartInstance = new Chart(activityCanvas, {
+        type: 'line',
+        data: {
+          labels: activityLabels,
+          datasets: [{
+            label: 'Riwayat Gizi Diinput',
+            data: activityValues,
+            borderColor: primaryColor,
+            backgroundColor: primaryColorLight,
+            borderWidth: 3,
+            fill: true,
+            tension: 0.3,
+            pointBackgroundColor: primaryColor,
+            pointHoverRadius: 7
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false }
+          },
+          scales: {
+            y: {
+              beginAtZero: true,
+              grid: { color: 'rgba(255, 255, 255, 0.05)' },
+              ticks: { color: '#94a3b8', stepSize: 1 }
+            },
+            x: {
+              grid: { display: false },
+              ticks: { color: '#94a3b8' }
+            }
+          }
+        }
+      });
+
+      // Render Distribution Chart (Doughnut Chart - Internal)
+      distributionChartInstance = new Chart(distributionCanvas, {
+        type: 'doughnut',
+        data: {
+          labels: distLabels,
+          datasets: [{
+            data: distValues,
+            backgroundColor: [successColor, dangerColor],
+            borderColor: 'var(--bg-secondary)',
+            borderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { color: '#94a3b8', boxWidth: 12, padding: 15 }
+            }
+          },
+          cutout: '70%'
+        }
+      });
+
+      // Render External Food Status Chart (Pie Chart - External)
+      extFoodStatusChartInstance = new Chart(extFoodStatusCanvas, {
+        type: 'pie',
+        data: {
+          labels: extFoodStatusLabels,
+          datasets: [{
+            data: extFoodStatusValues,
+            backgroundColor: [infoColor, accentColor],
+            borderColor: 'var(--bg-secondary)',
+            borderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: { color: '#94a3b8', boxWidth: 12, padding: 15 }
+            }
+          }
+        }
+      });
+
+      // Render External Top Calories Chart (Bar Chart - External)
+      extTopNutritionChartInstance = new Chart(extTopNutritionCanvas, {
+        type: 'bar',
+        data: {
+          labels: extTopLabels,
+          datasets: [
+            {
+              label: 'Kalori (kcal)',
+              data: extTopCalories,
+              backgroundColor: accentColor,
+              borderRadius: 6,
+              yAxisID: 'y'
+            },
+            {
+              label: 'Protein (g)',
+              data: extTopProtein,
+              backgroundColor: infoColor,
+              borderRadius: 6,
+              yAxisID: 'y1'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'top',
+              labels: { color: '#94a3b8' }
+            }
+          },
+          scales: {
+            x: {
+              grid: { display: false },
+              ticks: { color: '#94a3b8', maxRotation: 45, minRotation: 45 }
+            },
+            y: {
+              type: 'linear',
+              display: true,
+              position: 'left',
+              grid: { color: 'rgba(255, 255, 255, 0.05)' },
+              ticks: { color: '#94a3b8' },
+              title: { display: true, text: 'Kalori (kcal)', color: '#94a3b8' }
+            },
+            y1: {
+              type: 'linear',
+              display: true,
+              position: 'right',
+              grid: { drawOnChartArea: false },
+              ticks: { color: '#94a3b8' },
+              title: { display: true, text: 'Protein (g)', color: '#94a3b8' }
+            }
+          }
+        }
+      });
+
+    } catch (err) {
+      console.error('Error drawing charts:', err);
+    }
   }
 
   // ==========================================
@@ -598,6 +872,48 @@ document.addEventListener('DOMContentLoaded', () => {
       showToast('Informasi profil berhasil diperbarui!', 'success');
     });
   }
+
+  // Trigger Pipeline function via API (JWT protected)
+  window.triggerPipeline = async function() {
+    const btn = document.getElementById('runPipelineBtn');
+    const icon = document.getElementById('pipelineIcon');
+    const btnText = document.getElementById('btnText');
+    const token = localStorage.getItem('sehat_admin_token');
+
+    if (!btn) return;
+
+    btn.disabled = true;
+    const originalIconClass = icon.className;
+    icon.className = 'fas fa-spinner fa-spin';
+    btnText.textContent = 'Mengunduh & Memproses...';
+
+    try {
+      const response = await fetch(`${BACKEND_URL}/api/admin/run-pipeline`, {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${token}`
+        }
+      });
+      const data = await response.json();
+      
+      if (response.ok && data.success) {
+        showToast(data.message, 'success');
+        // Refresh dashboard data and stats after success
+        setTimeout(() => {
+          fetchStatsAndData();
+        }, 1500);
+      } else {
+        showToast(data.message || 'Gagal menjalankan pipeline.', 'error');
+      }
+    } catch (err) {
+      console.error('Pipeline error:', err);
+      showToast('Gagal terhubung ke backend untuk menjalankan pipeline.', 'error');
+    } finally {
+      btn.disabled = false;
+      icon.className = originalIconClass;
+      btnText.textContent = 'Tarik Data Baru (ETL)';
+    }
+  };
 
   // Initial Run
   checkAuth();

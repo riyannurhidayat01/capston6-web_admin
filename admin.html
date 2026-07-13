@@ -44,6 +44,7 @@
         <div class="input-icon-wrapper">
           <i class="fas fa-lock"></i>
           <input type="password" id="password" class="form-control" placeholder="Masukkan password" required autocomplete="current-password">
+          <i class="fas fa-eye toggle-password" id="toggle-password" style="position: absolute; right: 16px; left: auto; cursor: pointer; top: 50%; transform: translateY(-50%); color: var(--text-muted); transition: var(--transition-smooth);"></i>
         </div>
       </div>
       
@@ -144,6 +145,76 @@
               <i class="fas fa-database"></i>
             </div>
           </div>
+        </div>
+
+        <!-- Section: Charts Group -->
+        <div style="margin-top: 30px;">
+          <h3 style="font-size: 18px; font-weight: 600; margin-bottom: 18px; display: flex; align-items: center; gap: 8px; color: var(--color-primary);">
+            <i class="fas fa-mobile-alt"></i> Analisis Data Internal (Aplikasi Mobile - MySQL)
+          </h3>
+          <div class="charts-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px;">
+            <!-- Chart 1: Activity Chart -->
+            <div class="chart-card" style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 22px; min-height: 380px; display: flex; flex-direction: column;">
+              <h3 style="margin-bottom: 18px; font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px;">
+                <i class="fas fa-chart-line" style="color: var(--color-primary);"></i> Tren Aktivitas Input Riwayat Gizi (7 Hari Terakhir)
+              </h3>
+              <div style="flex: 1; min-height: 280px; position: relative;">
+                <canvas id="activityChart"></canvas>
+              </div>
+            </div>
+            
+            <!-- Chart 2: Distribution Chart -->
+            <div class="chart-card" style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 22px; min-height: 380px; display: flex; flex-direction: column;">
+              <h3 style="margin-bottom: 18px; font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px;">
+                <i class="fas fa-chart-pie" style="color: var(--color-success);"></i> Sebaran Kondisi Kesehatan Pengguna (Normal vs Bahaya)
+              </h3>
+              <div style="flex: 1; min-height: 280px; position: relative;">
+                <canvas id="distributionChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-top: 35px;">
+          <h3 style="font-size: 18px; font-weight: 600; margin-bottom: 18px; display: flex; align-items: center; gap: 8px; color: var(--color-secondary);">
+            <i class="fas fa-database"></i> Analisis Big Data Eksternal (FatSecret Dataset - MongoDB)
+          </h3>
+          <div class="charts-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px;">
+            <!-- Chart 3: External Food Status Chart -->
+            <div class="chart-card" style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 22px; min-height: 380px; display: flex; flex-direction: column;">
+              <h3 style="margin-bottom: 18px; font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px;">
+                <i class="fas fa-chart-pie" style="color: var(--color-secondary);"></i> Proporsi Makanan Sehat vs Kurang Sehat
+              </h3>
+              <div style="flex: 1; min-height: 280px; position: relative;">
+                <canvas id="extFoodStatusChart"></canvas>
+              </div>
+            </div>
+            
+            <!-- Chart 4: External Top Calories Chart -->
+            <div class="chart-card" style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 22px; min-height: 380px; display: flex; flex-direction: column;">
+              <h3 style="margin-bottom: 18px; font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px;">
+                <i class="fas fa-align-left" style="color: var(--color-accent);"></i> Top 10 Makanan Kandungan Kalori Tertinggi
+              </h3>
+              <div style="flex: 1; min-height: 280px; position: relative;">
+                <canvas id="extTopNutritionChart"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Automated Big Data ETL Collection Card -->
+        <div style="background: var(--bg-secondary); border: 1px solid rgba(139, 92, 246, 0.25); border-radius: var(--radius-lg); padding: 35px; margin-top: 30px; display: flex; justify-content: space-between; align-items: center; gap: 24px; box-shadow: 0 10px 25px rgba(0,0,0,0.15);">
+          <div style="flex: 1;">
+            <span style="display: inline-block; padding: 4px 10px; background: rgba(139, 92, 246, 0.15); color: #a78bfa; font-size: 11px; font-weight: 600; border-radius: 20px; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px; border: 1px solid rgba(139, 92, 246, 0.3);">Automated Data Collection</span>
+            <h3 style="margin-bottom: 8px; font-size: 22px;">Sinkronisasi & Pengambilan Data Otomatis FatSecret</h3>
+            <p style="color: var(--text-muted); line-height: 1.7; font-size: 14px;">
+              Jalankan pipeline ETL (Extract, Transform, Load) big data terintegrasi. Sistem akan melakukan request ke REST API eksternal FatSecret, mengekstrak data nutrisi dengan Regex, memproses & membersihkan duplikat dengan Pandas, mengklasifikasi kategori gizi, lalu memperbarui tabel Big Data di database.
+            </p>
+          </div>
+          <button class="btn-submit" id="runPipelineBtn" onclick="triggerPipeline()" style="width: auto; padding: 14px 28px; background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%); border: none; border-radius: 12px; color: white; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 10px; box-shadow: 0 4px 15px rgba(124, 58, 237, 0.3); transition: all 0.3s; white-space: nowrap; margin-top: 0;">
+            <i class="fas fa-sync-alt" id="pipelineIcon"></i>
+            <span id="btnText">Tarik Data Baru (ETL)</span>
+          </button>
         </div>
 
         <div style="background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 35px; margin-top: 30px;">
@@ -359,6 +430,9 @@
       </form>
     </div>
   </div>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
   <!-- Custom JavaScript -->
   <script src="js/admin.js"></script>
